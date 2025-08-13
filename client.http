@@ -1,0 +1,16 @@
+# Variables
+
+@baseUrl = http://localhost:3333
+
+
+
+# Health
+GET {{{{baseUrl}}health
+
+
+###
+
+
+# GET rooms
+
+GET {{{{baseUrl}}rooms
