@@ -1,17 +1,18 @@
-import type { FastifyPluginCallbackZod } from "fastify-type-provider-zod";
-import { db } from "../../db/connection.ts";
-import { schema } from "../../db/schema/index.ts";
-import { singlestoreTableWithSchema } from "drizzle-orm/singlestore-core";
 
-export const getRoomsRoute: FastifyPluginCallbackZod = async (app) => {
-	app.get("/rooms", async () => {
-		const results = await db.select({
-             id: schema.rooms.id,
-            name: schema.rooms.name,
-        }
-        ).from(schema.rooms)
-        .orderBy(schema.rooms.createdAt)
+import type { FastifyPluginCallbackZod } from 'fastify-type-provider-zod';
+import { db } from '../../db/connection.ts';
+import { schema } from '../../db/schema/index.ts';
 
-        return results
-	});
+export const getRoomsRoute: FastifyPluginCallbackZod =  (app) => {
+  app.get('/rooms', async () => {
+    const results = await db
+      .select({
+        id: schema.rooms.id,
+        name: schema.rooms.name,
+      })
+      .from(schema.rooms)
+      .orderBy(schema.rooms.createdAt);
+
+    return results;
+  });
 };
